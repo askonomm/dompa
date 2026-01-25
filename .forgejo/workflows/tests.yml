@@ -17,10 +17,7 @@ jobs:
           apt-get install -y curl wget bash rlwrap unzip git
 
       - name: Checkout
-        run: |
-          git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
-          git fetch origin "$GITHUB_SHA"
-          git checkout "$GITHUB_SHA"
+        uses: actions/checkout@v4
 
       - name: Install Java (Zulu 24)
         run: |
