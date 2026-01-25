@@ -21,8 +21,8 @@ jobs:
 
       - name: Install Java (Zulu 24)
         run: |
-          curl -sL https://cdn.azul.com/zulu/bin/zulu24.0.0-ca-jdk24.0.0-linux_x64.tar.gz | tar xz -C /opt
-          echo "/opt/zulu24.0.0-ca-jdk24.0.0-linux_x64/bin" >> "$GITHUB_PATH"
+          curl -sL https://cdn.azul.com/zulu/bin/zulu24.32.13-ca-jdk24.0.2-linux_x64.tar.gz | tar xz -C /opt
+          echo "/opt/zulu24.32.13-ca-jdk24.0.2-linux_x64/bin" >> "$GITHUB_PATH"
 
       - name: Install Clojure CLI
         run: |
