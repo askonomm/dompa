@@ -16,9 +16,27 @@
   ($ :div
      ($ "hello " who)))
 
+(defhtml hello-with-doc
+  "Greets the given person with a div."
+  [who]
+  ($ :div
+     ($ "hello " who)))
+
 (deftest defhtml-test
   (is (= "<div>hello world</div>"
          (hello "world"))))
+
+(deftest defhtml-docstring-test
+  (testing "defhtml with docstring produces correct HTML"
+    (is (= "<div>hello world</div>"
+           (hello-with-doc "world"))))
+  #?(:clj
+     (testing "docstring is attached to the var metadata"
+       (is (= "Greets the given person with a div."
+              (:doc (meta #'hello-with-doc))))))
+  #?(:clj
+     (testing "defhtml without docstring has no :doc metadata"
+       (is (nil? (:doc (meta #'hello)))))))
 
 (defhtml list-items [items]
   ($ :ul
