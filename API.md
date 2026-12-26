@@ -40,7 +40,7 @@ Transform given `html` according to given `coordinates` into
       coordinates/unify
       coordinates/->nodes)
   ```
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/coordinates.cljc#L327-L350">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/coordinates.cljc#L327-L350">Source</a></sub></p>
 
 ## <a name="dompa.coordinates/compose">`compose`</a>
 ``` clojure
@@ -60,7 +60,7 @@ Composes a given `html` string into a vector of coordinates.
   will return 3 coordinates (div, text, div) instead of 2 (div, text).
   To unify the coordinates in a context-aware way, you pass the result
   of this function to the [`unify`](#dompa.coordinates/unify) function.
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/coordinates.cljc#L65-L85">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/coordinates.cljc#L65-L85">Source</a></sub></p>
 
 ## <a name="dompa.coordinates/unify">`unify`</a>
 ``` clojure
@@ -72,7 +72,7 @@ Function.
 Joins together given `coordinates` that represent
   one HTML node in `html`, using a stack-based approach to correctly
   handle nested and void tags.
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/coordinates.cljc#L159-L167">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/coordinates.cljc#L159-L167">Source</a></sub></p>
 
 -----
 # <a name="dompa.html">dompa.html</a>
@@ -91,7 +91,7 @@ Function.
 
 Transform a `html` string into a vector of coordinates
   indicating where an HTML node ends and begins.
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/html.cljc#L5-L11">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/html.cljc#L5-L11">Source</a></sub></p>
 
 ## <a name="dompa.html/->nodes">`->nodes`</a>
 ``` clojure
@@ -102,7 +102,7 @@ Function.
 
 Transform a `html` string into a tree of nodes,
   each representing one HTML node and its children.
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/html.cljc#L13-L19">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/html.cljc#L13-L19">Source</a></sub></p>
 
 -----
 # <a name="dompa.nodes">dompa.nodes</a>
@@ -131,7 +131,7 @@ Creates a new node.
   ($ :div {:class "container"} "Hello, " name "!")
   ($ :<> "one" "two" "three")
   ```
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/nodes.cljc#L191-L207">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/nodes.cljc#L191-L207">Source</a></sub></p>
 
 ## <a name="dompa.nodes/->html">`->html`</a>
 ``` clojure
@@ -160,7 +160,7 @@ Transform a vector of `nodes` into an HTML string.
     - `:track`
     - `:wbr`
   
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/nodes.cljc#L69-L93">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/nodes.cljc#L69-L93">Source</a></sub></p>
 
 ## <a name="dompa.nodes/defhtml">`defhtml`</a>
 ``` clojure
@@ -192,7 +192,7 @@ Creates a new function with `name` that outputs HTML.
   ;;=> "<div>Hello, <span>world</span></div>"
   ```
   
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/nodes.cljc#L95-L125">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/nodes.cljc#L95-L125">Source</a></sub></p>
 
 ## <a name="dompa.nodes/traverse">`traverse`</a>
 ``` clojure
@@ -206,7 +206,7 @@ Recursively traverses given tree of `nodes` with a `traverser-fn`
   If the traverses function returns `nil`, the node will be removed.
   In any other case the node will be replaced. If you wish to keep
   a node unchanged, just return it as-is.
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/nodes.cljc#L43-L55">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/nodes.cljc#L43-L55">Source</a></sub></p>
 
 ## <a name="dompa.nodes/zip">`zip`</a>
 ``` clojure
@@ -216,4 +216,4 @@ Recursively traverses given tree of `nodes` with a `traverser-fn`
 Function.
 
 Creates a zipper for given a given `node`.
-<p><sub><a href="https://git.nmm.ee/asko/dompa/src/branch/main/src/dompa/nodes.cljc#L57-L67">Source</a></sub></p>
+<p><sub><a href="https://github.com/askonomm/dompa/blob/main/src/dompa/nodes.cljc#L57-L67">Source</a></sub></p>

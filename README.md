@@ -15,7 +15,7 @@ Dompa aims to be a universal Clojure library, tested across:
 Add Dompa to your `deps.edn`:
 
 ```clojure
-{:deps {askonomm/dompa {:git/url "https://git.nmm.ee/asko/dompa.git"
+{:deps {askonomm/dompa {:git/url "https://github.com/askonomm/dompa.git"
                         :git/tag "v1.2.3"
                         :git/sha "a8696e088efedf310929bc4e01eded36d41414b1"}}}
 ```
