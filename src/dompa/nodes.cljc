@@ -95,42 +95,34 @@
 (defmacro defhtml
   "Creates a new function with `name` that outputs HTML.
 
+  Optionally accepts a docstring between the name and the argument vector.
+  
+  Functions created with `defhtml` can be nested and composed with each other.
+
   Example usage:
 
   ```clojure
-  (defhtml about-page [who]
+  (defhtml greeting [who]
+    ($ :span who))
+
+  (defhtml about-page
+    \"Renders the about page.\"
+    [who]
     ($ :div
-      ($ \"hello \" who)))
+       \"Hello, \"
+       (greeting who)))
 
   (about-page \"world\")
+  ;;=> \"<div>Hello, <span>world</span></div>\"
   ```
   "
   [name & args-and-elements]
-  (let [[args & elements] args-and-elements]
-    `(defn ~name ~args
+  (let [[maybe-doc & rest] args-and-elements
+        [docstring args elements] (if (string? maybe-doc)
+                                    [maybe-doc (first rest) (next rest)]
+                                    [nil maybe-doc rest])]
+    `(defn ~name ~@(when docstring [docstring]) ~args
        (->html (vector ~@elements)))))
-
-(defn $$
-  "Creates a new node
-  
-  Usage:
-
-  ```clojure
-  ($ :div
-    ($ \"hello world\" ))
-  ```"
-  [name & opts]
-  (if (string? name)
-    {:node/name  :dompa/text
-     :node/value (apply str name opts)}
-    (let [first-opt (first opts)
-          attrs? (and (map? first-opt)
-                      (not (contains? first-opt :node/name)))
-          attrs (if attrs? first-opt {})
-          children (if attrs? (rest opts) opts)]
-      (cond-> {:node/name name}
-        attrs? (assoc :node/attrs attrs)
-        (seq children) (assoc :node/children (flatten children))))))
 
 (defn- list-of-one?
   [coll]
@@ -160,10 +152,11 @@
 
         (list-of-many? opt)
         {:node/name :<>
-         :node/children (remove nil? opt)}
+         :node/children (->> (map nodes-from-opt opt)
+                             (remove nil?))}
 
         (list-of-one? opt)
-        (first opt)
+        (nodes-from-opt (first opt))
 
         :else
         {:node/name :dompa/text
@@ -196,13 +189,17 @@
       (first nodes))))
 
 (defn $
-  "Creates a new node
+  "Creates a new node.
   
+  Children can be passed directly - strings, numbers, and other values
+  are automatically converted to text nodes. Nil values are filtered out.
+
   Usage:
 
   ```clojure
-  ($ :div
-    ($ \"hello world\" ))
+  ($ :div \"hello world\")
+  ($ :div {:class \"container\"} \"Hello, \" name \"!\")
+  ($ :<> \"one\" \"two\" \"three\")
   ```"
   [& opts]
   (if (keyword? (first opts))
